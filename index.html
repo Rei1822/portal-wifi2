@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5121b">
+  <title>Conecta Wi-Fi — Acesso de visitantes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #20242c;
+      background: #f4f5f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --red: #b5121b;
+      --red-dark: #921018;
+      --muted: #69717d;
+      --line: #e2e5e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      background: radial-gradient(ellipse at 50% 0%, #fff 0, #f4f5f7 68%);
+    }
+    .card {
+      width: min(100%, 438px);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e8eaed;
+      border-radius: 22px;
+      box-shadow: 0 24px 70px #20242c12, 0 3px 10px #20242c08;
+    }
+    .header {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 30px 27px;
+      color: #fff;
+      background: linear-gradient(135deg, #c71924, #a80f18);
+    }
+    .header::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -70px;
+      top: -110px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #ffffff08, 0 0 0 49px #ffffff06;
+    }
+    .brand-row { display: flex; align-items: center; gap: 11px; position: relative; z-index: 1; }
+    .brand-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #ffffff45;
+      border-radius: 13px;
+      background: #ffffff17;
+    }
+    .brand-icon svg { width: 23px; height: 23px; }
+    .brand { font-size: 20px; font-weight: 750; letter-spacing: -.5px; }
+    .header small { display: block; margin-top: 3px; color: #ffffffc9; font-size: 11px; font-weight: 600; letter-spacing: 1.45px; }
+    main { padding: 30px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #8c1820;
+      background: #fff1f1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #c71924; }
+    h1 { margin: 15px 0 8px; font-size: 25px; line-height: 1.2; letter-spacing: -.7px; }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    label { display: block; margin: 16px 0 7px; color: #363c45; font-size: 12px; font-weight: 700; }
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: #20242c;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    input::placeholder { color: #a1a7b0; }
+    input:focus { border-color: #c71924; box-shadow: 0 0 0 3px #c7192418; }
+    button {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 20px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--red);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .45px;
+      cursor: pointer;
+      transition: background .18s, transform .18s, box-shadow .18s;
+    }
+    button:hover { background: var(--red-dark); box-shadow: 0 6px 14px #b5121b2b; transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #b5121b55; outline-offset: 3px; }
+    button.secondary { color: #3b414b; background: #eef0f3; }
+    button.secondary:hover { background: #e2e5e9; box-shadow: none; }
+    .secure-note { display: flex; gap: 9px; align-items: flex-start; margin-top: 17px; color: #727984; font-size: 11px; line-height: 1.55; }
+    .secure-note svg { flex: 0 0 15px; width: 15px; height: 15px; margin-top: 1px; color: #818994; }
+    .demo-note { margin-top: 19px; padding: 12px 13px; border: 1px solid #f0dfc1; border-radius: 10px; color: #73582e; background: #fffaf0; font-size: 11px; line-height: 1.55; }
+    .demo-note strong { color: #61471f; }
+    #status { min-height: 18px; margin-top: 12px; color: #b5121b; font-size: 12px; text-align: center; }
+    #session { display: none; text-align: center; }
+    #session .sub { margin-bottom: 14px; }
+    .form-link { margin: 16px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .form-link button { width: auto; min-height: auto; margin: 0; padding: 0; color: var(--red); background: none; font: inherit; font-weight: 700; letter-spacing: 0; }
+    .form-link button:hover { color: var(--red-dark); background: none; box-shadow: none; transform: none; }
+    .form-link button:focus-visible { outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .timer { margin: 15px 0; color: var(--red); font-size: 52px; font-weight: 750; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+    .session-label { color: var(--muted); font-size: 12px; }
+    .session-account { margin: 7px 0 0; color: #333943; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+    .session-rule { height: 1px; margin: 23px 0 17px; border: 0; background: #edf0f2; }
+    footer { padding: 0 24px 22px; color: #89909a; font-size: 10px; text-align: center; }
+    @media (max-width: 420px) {
+      body { padding: 18px 12px; }
+      .header { padding: 22px 23px; }
+      main { padding: 25px 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="card" aria-label="Portal de acesso Wi-Fi">
+    <header class="header">
+      <div class="brand-row">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.5 9.2a13 13 0 0 1 17 0M6.7 12.5a8 8 0 0 1 10.6 0M9.9 15.8a3.2 3.2 0 0 1 4.2 0M12 19h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand">Conecta Wi-Fi</div>
+          <small>DEMONSTRAÇÃO INDEPENDENTE</small>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="registerView">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Primeiro acesso</span>
+        <h1>Crie sua conta</h1>
+        <p class="sub">Faça seu cadastro para iniciar uma sessão demonstrativa de Wi-Fi.</p>
+        <form id="registerForm">
+          <label for="registerName">Nome</label>
+          <input id="registerName" name="name" type="text" autocomplete="name" placeholder="Seu nome completo" required>
+          <label for="registerEmail">E-mail</label>
+          <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+          <label for="registerPassword">Crie uma senha</label>
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Pelo menos 6 caracteres" required>
+          <label for="confirmPassword">Confirme sua senha</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Digite a senha novamente" required>
+          <button type="submit">CRIAR CADASTRO</button>
+        </form>
+        <p class="form-link">Já tem cadastro? <button id="showLogin" type="button">Entrar</button></p>
+        <div id="status" role="status" aria-live="polite"></div>
+        <div class="secure-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.1 7 10 4-1.9 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Não use a senha do seu e-mail. Escolha uma senha exclusiva para esta demonstração.
+        </div>
+        <div class="demo-note"><strong>Importante:</strong> este cadastro é apenas visual. Os dados não são enviados nem salvos, e a página não libera o acesso à internet. Um cadastro real exige servidor e integração com o roteador.</div>
+      </section>
+      <section id="loginView" class="hidden">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Bem-vindo de volta</span>
+        <h1>Entre na sua conta</h1>
+        <p class="sub">Informe seus dados para iniciar a sessão demonstrativa.</p>
+        <form id="loginForm">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Sua senha" required>
+          <button type="submit">ENTRAR</button>
+        </form>
+        <p class="form-link">Ainda não tem cadastro? <button id="showRegister" type="button">Criar conta</button></p>
+        <div id="loginStatus" role="status" aria-live="polite"></div>
+        <div class="demo-note"><strong>Modo demonstração:</strong> os dados não são validados nem enviados. A autenticação real exige um servidor e integração com o roteador.</div>
+      </section>
+      <section id="session" aria-live="polite">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Sessão ativa</span>
+        <h1>Acesso iniciado</h1>
+        <p class="sub">Sua sessão demonstrativa está em andamento.</p>
+        <div class="timer" id="timer">30:00</div>
+        <div class="session-label">Conta desta demonstração</div>
+        <p class="session-account" id="sessionEmail"></p>
+        <hr class="session-rule">
+        <button class="secondary" id="logout" type="button">ENCERRAR DEMONSTRAÇÃO</button>
+        <div class="demo-note">O contador é apenas uma simulação local. Fechar ou recarregar esta página não controla o acesso ao roteador.</div>
+      </section>
+    </main>
+    <footer>Portal demonstrativo independente · Não representa uma operadora.</footer>
+  </section>
+  <script>
+    const DURATION_SECONDS = 30 * 60;
+    let interval = null;
+    let remaining = DURATION_SECONDS;
+    const $ = id => document.getElementById(id);
+
+    function showLogin(message = "") {
+      clearInterval(interval);
+      interval = null;
+      $("session").style.display = "none";
+      $("registerView").style.display = "block";
+      $("loginView").classList.add("hidden");
+      $("status").textContent = message;
+      $("loginStatus").textContent = "";
+    }
+
+    function showSession(email) {
+      $("registerView").style.display = "none";
+      $("loginView").classList.add("hidden");
+      $("session").style.display = "block";
+      $("sessionEmail").textContent = email;
+      remaining = DURATION_SECONDS;
+      renderTimer();
+      clearInterval(interval);
+      interval = setInterval(() => {
+        remaining--;
+        renderTimer();
+        if (remaining <= 0) {
+          showLogin("O período demonstrativo de 30 minutos terminou.");
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const min = Math.floor(remaining / 60).toString().padStart(2, "0");
+      const sec = (remaining % 60).toString().padStart(2, "0");
+      $("timer").textContent = `${min}:${sec}`;
+    }
+
+    $("registerForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = $("registerEmail").value.trim();
+      const password = $("registerPassword").value;
+      const confirmation = $("confirmPassword").value;
+      if (password !== confirmation) {
+        $("status").textContent = "As senhas não coincidem. Confira e tente novamente.";
+        $("confirmPassword").focus();
+        return;
+      }
+      // O cadastro é apenas demonstrativo; nenhum dado é enviado ou armazenado.
+      showSession(email);
+    });
+
+    $("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      showSession($("email").value.trim());
+    });
+
+    $("showLogin").addEventListener("click", () => {
+      $("registerView").style.display = "none";
+      $("loginView").classList.remove("hidden");
+      $("loginStatus").textContent = "";
+    });
+
+    $("showRegister").addEventListener("click", () => {
+      $("loginView").classList.add("hidden");
+      $("registerView").style.display = "block";
+      $("status").textContent = "";
+    });
+
+    $("logout").addEventListener("click", () => showLogin("Demonstração encerrada."));
+  </script>
+</body>
+</html>
